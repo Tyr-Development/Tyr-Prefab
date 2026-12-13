@@ -1,183 +1,349 @@
 # Repository settings
 
-Canonical nonsecret mirror for `heatwaveqc/Tyr-Prefab`. Verified live at 2026-12-05T19:03:35Z under [owner #103 authorization](https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103). [Readback receipt](https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029). Main ruleset 28529264 remains active with no bypass and strict required checks. `tyr-release` permits only the literal branch `main`; its platform administrator bypass default is disclosed separately from main protection. No credentials or secret values are recorded.
+This mirror records verified settings for [Tyr-Development/Tyr-Prefab](https://github.com/Tyr-Development/Tyr-Prefab) after its transfer. The [administrator readback](https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750) covers repository identity, release safeguards, Actions policy and the queue. GitHub remains authoritative.
+
+Protect Main 28529264 applies to `refs/heads/main` with no bypass actors. It requires pull requests and strict GitHub Actions checks from app 15368 for both `module / verify` and `converter-fixtures`. It blocks force pushes and deletion. Native queue merges preserve ancestry. See [integration operations](INTEGRATION-OPERATIONS.md) for admission, cancellation and verification.
+
+The legacy controller is disabled. The existing release flag and immutable assets remain separate from release authorization. The `tyr-release` environment allows only the literal branch `main`. Its administrator bypass setting is independent of branch protection. Workflow 441657761 is the legacy controller, 437624059 handles dispatch and 437577972 handles releases. Selected Actions patterns are recorded in order, comma-separated or individually numbered when the list exceeds the scalar limit.
 
 <!-- tyr-settings:begin -->
 ```json
 {
-  "repository": "heatwaveqc/Tyr-Prefab",
+  "repository": "Tyr-Development/Tyr-Prefab",
   "schema": 1,
   "settings": {
     "actions.setting.allowed_actions": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": "selected",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.can_approve_pull_request_reviews": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": false,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.default_workflow_permissions": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": "read",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.enabled": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.github_owned_allowed": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.patterns_allowed": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
-      "value": "gradle/actions/*",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "value": "gradle/actions/*,heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.setting.verified_allowed": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": false,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "actions.setting.workflow_437577972_state": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "disabled_manually",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "actions.setting.workflow_437624059_state": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "disabled_manually",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "actions.setting.workflow_441657761_state": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "disabled_manually",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.variable.TYR_NATIVE_INTEGRATION_ENABLED": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
-      "value": "true",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "value": "false",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "actions.variable.TYR_RELEASE_ENABLED": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": "true",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.branch_name": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": "main",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.branch_type": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": "branch",
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.can_admins_bypass": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.custom_branch_policies": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.id": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": 29237905051,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "environment.tyr-release.setting.protected_branches": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": false,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "repository.allow_auto_merge": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
-      "value": false,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "value": true,
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "repository.allow_merge_commit": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.allow_rebase_merge": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.allow_squash_merge": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.default_branch": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "main",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "repository.delete_branch_on_merge": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.full_name": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "Tyr-Development/Tyr-Prefab",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.id": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 1479847322,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     },
     "repository.immutable_releases": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Prefab/issues/9#issuecomment-7443672029",
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-05T19:03:35Z",
+      "verified_at": "2026-12-13T14:23:57Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex #103 production cutover"
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_check_response_timeout_minutes": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 30,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_enabled": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": true,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_grouping_strategy": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "ALLGREEN",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_max_entries_to_build": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 2,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_max_entries_to_merge": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 2,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_merge_method": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "MERGE",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_min_entries_to_merge": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 1,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.merge_queue_min_entries_to_merge_wait_minutes": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 0,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.owner_id": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": 365746652,
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
+    },
+    "repository.visibility": {
+      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/135#issuecomment-7673829074",
+      "evidence": "https://github.com/Tyr-Development/Tyr-Prefab/issues/9#issuecomment-7674010750",
+      "kind": "nonsecret",
+      "value": "public",
+      "verified_at": "2026-12-13T14:23:57Z",
+      "verified_by": "heatwaveqc",
+      "workstream": "Prefab organization migration and native queue, Standards #135"
     }
   }
 }
