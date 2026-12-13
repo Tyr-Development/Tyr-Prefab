@@ -11,7 +11,7 @@ jobs:
       contents: write
       actions: write
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-dispatch.yml@63e0138dcf2cb44aa5c74ffd020396e800d34cf1
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-dispatch.yml@4f703dae5f256dcbe6b8482744ef37dceed1c79f
     with:
       console_issue: '8'
       ci_pin: d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c
