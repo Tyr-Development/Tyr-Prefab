@@ -34,6 +34,9 @@ public final class NativeCatalogHouse extends StructureHouse {
             PlacementProtection protection=new PlacementProtection();
             validate(delegate, config, level, origin,sp,protection);
             if (!(config instanceof HouseConfiguration house)) return reject(player,"Invalid native house configuration.");
+            if (((HouseSelection)(Object)house).tyrPrefab$overrideBed()
+                && com.prefab.PrefabBase.serverConfiguration.starterHouseOptions.addBed)
+                HouseCatalog.colorBeds(delegate,house.bedColor);
             shaft=NativeMineShaft.resolve(metadata.mineShaft(),delegate,house,level,origin,sp,protection);
         } catch (RuntimeException ex) {
             TyrPrefab.LOGGER.warn("Rejected native house before construction", ex);
