@@ -19,6 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(value=HouseConfiguration.class, remap=false)
 public abstract class HouseConfigurationMixin implements HouseSelection {
+    // Native configurations always contain a dye, even when the player never picked one.
+    @Unique private boolean tyrPrefab$bedSelected;
+    @Override public boolean tyrPrefab$overrideBed(){return tyrPrefab$bedSelected;}
+    @Override public void tyrPrefab$overrideBed(boolean selected){tyrPrefab$bedSelected=selected;}
     @Unique private String tyrPrefab$houseId="";
     @Unique private String tyrPrefab$houseHash="";
     @Override public String tyrPrefab$id(){return tyrPrefab$houseId;}
@@ -27,6 +31,7 @@ public abstract class HouseConfigurationMixin implements HouseSelection {
     @Inject(method="WriteToCompoundTag",at=@At("RETURN"))
     private void tyrPrefab$write(CallbackInfoReturnable<CompoundTag> cir){
         if(!tyrPrefab$houseId.isEmpty()){
+            if(tyrPrefab$bedSelected) cir.getReturnValue().putBoolean("tyr_prefab_bed_selected",true);
             cir.getReturnValue().putString("tyr_prefab_house",tyrPrefab$houseId);
             cir.getReturnValue().putString("tyr_prefab_digest",tyrPrefab$houseHash);
         }
@@ -35,7 +40,9 @@ public abstract class HouseConfigurationMixin implements HouseSelection {
     private void tyrPrefab$read(CompoundTag tag,CallbackInfoReturnable<HouseConfiguration> cir){
         if(tag!=null && cir.getReturnValue()!=null && (tag.contains("tyr_prefab_house") || tag.contains("tyr_prefab_digest"))){
             String id=tag.getString("tyr_prefab_house");
-            ((HouseSelection)(Object)cir.getReturnValue()).tyrPrefab$select(id.isEmpty()?"!":id,tag.getString("tyr_prefab_digest"));
+            HouseSelection selection=(HouseSelection)(Object)cir.getReturnValue();
+            selection.tyrPrefab$overrideBed(tag.getBoolean("tyr_prefab_bed_selected"));
+            selection.tyrPrefab$select(id.isEmpty()?"!":id,tag.getString("tyr_prefab_digest"));
         }
     }
     @Inject(method="ConfigurationSpecificBuildStructure",at=@At("HEAD"),cancellable=true)

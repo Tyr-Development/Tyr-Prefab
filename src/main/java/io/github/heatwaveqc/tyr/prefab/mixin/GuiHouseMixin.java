@@ -2,6 +2,8 @@ package io.github.heatwaveqc.tyr.prefab.mixin;
 import com.prefab.gui.controls.ExtendedButton;
 import com.prefab.gui.controls.GuiCheckBox;
 import com.prefab.gui.GuiUtils;
+import com.prefab.gui.GuiLangKeys;
+import net.minecraft.world.item.DyeColor;
 import com.prefab.structures.base.Structure;
 import com.prefab.structures.config.HouseConfiguration;
 import com.prefab.structures.config.HouseConfiguration.HouseStyle;
@@ -23,6 +25,7 @@ public abstract class GuiHouseMixin extends GuiStructure {
     @Shadow private ExtendedButton btnHouseStyle,btnGlassColor,btnBedColor;
     @Shadow private GuiCheckBox btnAddChest,btnAddChestContents,btnAddMineShaft;
     @Shadow private HouseConfiguration specificConfiguration;
+    @Shadow protected com.prefab.config.ModConfiguration serverConfiguration;
     @Shadow private ArrayList<HouseStyle> availableHouseStyles;
     @Unique private HouseSelection tyrPrefab$selection(){return (HouseSelection)(Object)specificConfiguration;}
     @Inject(method="Initialize",at=@At("RETURN"))
@@ -39,6 +42,17 @@ public abstract class GuiHouseMixin extends GuiStructure {
     private int tyrPrefab$labelLayout(ArrayList<?> stock){return stock.size()+HouseCatalog.entries().size();}
     @Inject(method="buttonClicked",at=@At("HEAD"),cancellable=true)
     private void tyrPrefab$cycle(AbstractButton button,CallbackInfo ci){
+        if(button==btnBedColor && !tyrPrefab$selection().tyrPrefab$id().isEmpty()){
+            HouseSelection selection=tyrPrefab$selection();
+            if(selection.tyrPrefab$overrideBed() && specificConfiguration.bedColor==DyeColor.BLACK){
+                selection.tyrPrefab$overrideBed(false);
+                btnBedColor.setMessage(Component.translatable("generator.default"));
+                ci.cancel();
+            }else{
+                selection.tyrPrefab$overrideBed(true);
+            }
+            return; // The native handler cycles and labels the dye.
+        }
         if(button!=btnHouseStyle || availableHouseStyles.isEmpty())return;
         List<HouseCatalog.Entry> entries=HouseCatalog.entries();
         if(entries.isEmpty())return;
@@ -62,6 +76,12 @@ public abstract class GuiHouseMixin extends GuiStructure {
         selectedStructure=preview;
         btnHouseStyle.setMessage(Component.literal(entry.metadata().name()));
         tyrPrefab$authoredControls(false);
+        if(btnBedColor!=null){
+            btnBedColor.active=serverConfiguration.starterHouseOptions.addBed
+                && preview.getBlocks().stream().anyMatch(HouseCatalog::hasBed);
+            if(!tyrPrefab$selection().tyrPrefab$overrideBed())
+                btnBedColor.setMessage(Component.translatable("generator.default"));
+        }
         if(btnAddMineShaft!=null) {
             btnAddMineShaft.active=entry.metadata().mineShaft()!=null;
             if(!btnAddMineShaft.active) btnAddMineShaft.setIsChecked(false);
@@ -73,6 +93,8 @@ public abstract class GuiHouseMixin extends GuiStructure {
         selectedStructure=Structure.CreateInstance(specificConfiguration.houseStyle.getStructureLocation(),StructureHouse.class);
         GuiUtils.setButtonText(btnHouseStyle,specificConfiguration.houseStyle.getDisplayName());
         tyrPrefab$authoredControls(true);
+        tyrPrefab$selection().tyrPrefab$overrideBed(false);
+        if(btnBedColor!=null) GuiUtils.setButtonText(btnBedColor,GuiLangKeys.translateDye(specificConfiguration.bedColor));
     }
     @Unique private void tyrPrefab$authoredControls(boolean active){
         if(btnGlassColor!=null)btnGlassColor.active=active;

@@ -2,7 +2,11 @@ package io.github.heatwaveqc.tyr.prefab;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.prefab.structures.base.BuildBlock;
 import com.prefab.structures.base.Structure;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.item.DyeColor;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -26,6 +30,25 @@ public final class HouseCatalog {
             } catch (IOException ex) { throw new IllegalArgumentException("Invalid native gzip", ex); }
         }
     }
+    private static boolean vanillaBed(BuildBlock block) {
+        return "minecraft".equals(block.getBlockDomain()) && block.getBlockName().endsWith("_bed")
+            && block.getBlockStateData().isEmpty()
+            && BuiltInRegistries.BLOCK.get(block.getResourceLocation()) instanceof BedBlock;
+    }
+
+    public static boolean hasBed(BuildBlock block) {
+        return vanillaBed(block) || (block.getSubBlock()!=null && vanillaBed(block.getSubBlock()));
+    }
+
+    static void colorBeds(Structure structure, DyeColor dye) {
+        String name=dye.getSerializedName()+"_bed";
+        for (var block : structure.getBlocks()) {
+            if (vanillaBed(block)) block.setBlockName(name);
+            var sub=block.getSubBlock();
+            if (sub!=null && vanillaBed(sub)) sub.setBlockName(name);
+        }
+    }
+
     private static final class Snapshot {
         static final List<Entry> ENTRIES = load(FMLPaths.CONFIGDIR.get().resolve("tyr_prefab"));
     }
