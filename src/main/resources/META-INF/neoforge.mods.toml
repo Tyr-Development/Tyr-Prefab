@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="MIT"
 [[mods]]
 modId="tyr_prefab"
-version="0.1.1-dev"
+version="0.1.2-dev"
 displayName="Tyr Prefab"
 description="Data-driven house catalog extending the native Prefab construction engine."
 [[mixins]]
