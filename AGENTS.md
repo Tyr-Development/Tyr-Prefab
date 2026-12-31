@@ -19,4 +19,4 @@ Resolve current [shared main](https://github.com/Tyr-Development/Tyr-Development
 - Initial target: Minecraft 1.21.1, NeoForge, Java 21; verify exact loader/mappings/provider pins from donor.
 
 
-- Integration/release operations: owner-authorized production integration and trusted release dispatch follow [integration operations](docs/INTEGRATION-OPERATIONS.md) and [release operations](docs/MODULE-RELEASE.md). Owner manually publishes releases.
+- Integration/release operations: owner-authorized production integration and trusted release dispatch follow [integration operations](docs/INTEGRATION-OPERATIONS.md) and [release operations](docs/MODULE-RELEASE.md). Ordinary staging leaves publication to the owner. Only an explicit single authorization for an exact development release may use the adopted publish-dev console route under the canonical release procedure. Preserve rights review and every independent delivery gate.
